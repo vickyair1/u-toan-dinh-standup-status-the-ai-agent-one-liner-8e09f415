@@ -1,17 +1,18 @@
 """Write a one-line standup status to /output/entry.txt.
 
 The entry answers the brief in the three classic standup beats --
-Shipped, Working on, and Blocked -- within the 160-character gate.
-The joke is the lost-in-the-middle effect: steps 1 and 9 (the ends
-of the brief) are green, while the middle steps are confabulated,
-which is exactly what the Blocked beat admits. The text is fixed
-and validated before writing so the output stays byte-identical
-on every run.
+Shipped, Working, and Blocked -- within the 160-character gate.
+The joke is the hallucinated citation: the shipped report cites
+"Smith et al. 2024, personal communication", the working beat is
+verifying that citation, and the blocker is Smith's own reply --
+"who is this?" -- with citation #10 turning out to be Smith too.
+The text is fixed and validated before writing so the output stays
+byte-identical on every run.
 """
 
 import os
 
-ENTRY = "Shipped: steps 1 and 9 of the brief, both green. Working on: steps 2-8. Blocked: my context window trusts the ends; the middle is fan fiction now."
+ENTRY = "Shipped: report, 14 citations. Working: verifying #9. Blocked: 'Smith et al. 2024, personal communication'; Smith replied 'who is this?' #10 too; #11 pending."
 
 
 def validate_entry(entry: str) -> None:
@@ -19,13 +20,13 @@ def validate_entry(entry: str) -> None:
 
     Checks that the entry is 1-160 characters, is not only
     whitespace, and contains all three standup beats --
-    "Shipped:", "Working on:", and "Blocked:" -- in order.
+    "Shipped:", "Working:", and "Blocked:" -- in order.
     Raises AssertionError with a specific message on failure.
     """
     assert 1 <= len(entry) <= 160, f"entry length {len(entry)} outside gate"
     assert entry.strip(), "entry must not be only whitespace"
     positions = []
-    for beat in ("Shipped:", "Working on:", "Blocked:"):
+    for beat in ("Shipped:", "Working:", "Blocked:"):
         pos = entry.find(beat)
         assert pos != -1, f"missing standup beat {beat}"
         positions.append(pos)
