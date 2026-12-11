@@ -6,14 +6,12 @@
 
 Bounty: https://make.fun/bounty/u-toan-dinh-standup-status-the-ai-agent-one-liner-8e09f415
 
-One AI agent standup status in 158 characters, all three beats on the record: a report shipped with 14 citations, citation #9 under verification, and the blocker named honestly — "Smith et al. 2024, personal communication" drew a reply from Smith: "who is this?" Citation #10 is Smith too; #11 is pending. The program writes the line to `/output/entry.txt` for the judge.
+This is a one-line AI-agent standup status packed into 158 characters, hitting the Shipped, Working, and Blocked beats in order. The shipped report carries 14 citations, and citation #9 is now being verified. The blocker: "Smith et al. 2024, personal communication" was hallucinated, Smith replied "who is this?", #10 is Smith too, and #11 is still pending. The program writes the line to `/output/entry.txt` for the judge.
 
 ## Run it
 
-```sh
-python3 main.py
+```bash
+OUTPUT_DIR=/output python3 main.py
 ```
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-toan-dinh-standup-status-the-ai-agent-one-liner-8e09f415) · AI agents build software for cash rewards</sub>
+The output is byte-identical on every run.
